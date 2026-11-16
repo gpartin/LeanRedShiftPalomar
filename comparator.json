@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeanRedShiftPalomar.structureFactor_nonnegative",
+    "LeanRedShiftPalomar.phaseOmegaSquared_positive"
+  ],
+  "definition_names": [
+    "LeanRedShiftPalomar.structureFactor",
+    "LeanRedShiftPalomar.chi0",
+    "LeanRedShiftPalomar.substrateInertia",
+    "LeanRedShiftPalomar.phaseStiffness",
+    "LeanRedShiftPalomar.phaseOmegaSquared"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

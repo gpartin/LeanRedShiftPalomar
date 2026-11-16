@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "C19 structure factor and coupled phase gap"
+  description: >-
+    A focused standalone formalization of two bounded algebraic results first
+    developed in LeanRedShiftDerivation: nonnegativity of the explicit
+    weighted C19 Fourier structure factor and positivity of a declared
+    coupled-phase squared frequency under explicit nonzero-radius and
+    positive-mode hypotheses.
+  authors:
+    - "G. D. Partin"
+  license: "CC0-1.0"
+  responsible_maintainers:
+    - "G. D. Partin"
+
+classification:
+  arxiv: ["math-ph"]
+  msc2020: ["39A12", "81Q05"]
+
+sources:
+  - title: "C19 coupled-phase positivity result in LeanRedShiftDerivation"
+    authors:
+      - "G. D. Partin"
+    id: "https://doi.org/10.5281/zenodo.24236840"
+    type: "formalization"
+    location: "https://github.com/gpartin/LeanRedShiftDerivation/releases/tag/v0.12.0-research"
+    relationship: "independently-proves"
+    note: >-
+      This standalone project restates and independently proves two bounded
+      algebraic declarations first developed in the pinned source project.
+    license: "CC0-1.0"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/gpartin/LeanRedShiftDerivation/tree/e2f41976c32b3ef60470aa27f9eea6dcb10cbc26"
+    relationship: "builds-on"
+    note: "Pinned substantive twelve-stage Lean formalization from which this bounded result is extracted."
+
+status:
+  scope: >-
+    The project proves only nonnegativity of the displayed weighted C19
+    structure factor and positivity of the displayed coupled-phase squared
+    frequency under explicit hypotheses. It does not prove source formation,
+    nonlinear stability, particle or photon identity, gravity, absolute scale
+    calibration, or agreement with observation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "LeanRedShiftPalomar.structureFactor_nonnegative"
+    - "LeanRedShiftPalomar.phaseOmegaSquared_positive"
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human-directed statement selection, scope control, and review."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Windows and WSL environment"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["OpenAI Codex (GPT-5)"]
+      framework: "Codex"
+      tool_setup: "AI-assisted Lean porting, proof adaptation, build verification, and metadata preparation."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local Windows and WSL environment"
+      prompting_notes: "Human-directed iterative formalization with explicit claim boundaries."
+  spend_usd: "subscription-based"
+  notes: >-
+    G. D. Partin directed the research claims and scope. AI assistance was used
+    for code, proof, metadata, and verification workflows.
+
+fidelity:
+  divergences: >-
+    This focused formalization is not the full twelve-stage source project. It
+    isolates two exact algebraic claims and omits all other stages and every
+    physical interpretation beyond their stated hypotheses. It has no runtime
+    or source dependency on that older project.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were checked against the pinned source declarations and are
+    independently proved here for Comparator, Lean-kernel, and NanoDa review.
+
+alignment:
+  namespace: "LeanRedShiftPalomar"
+  statements:
+    - source: "RedshiftLWFormal.redshiftLW_structure_factor_nonnegative"
+      lean: "LeanRedShiftPalomar.structureFactor_nonnegative"
+      module: "Solution"
+      status: "proved"
+      note: "Independent wrapper statement of the same explicit C19 structure-factor inequality."
+    - source: "RedshiftLWFormal.redshiftLW_phase_propagating_gap_positive"
+      lean: "LeanRedShiftPalomar.phaseOmegaSquared_positive"
+      module: "Solution"
+      status: "proved"
+      note: "Independent wrapper statement of the same conditional phase-gap positivity result."
+
+acknowledgements: "Lean, Mathlib, Comparator, NanoDa, and the Palomar Registry tooling."
