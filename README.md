@@ -25,3 +25,5 @@ lake build Challenge Solution
 
 The project is pinned to Lean/Mathlib `v4.35.0-rc2`, Palomar's current minimum
 when this wrapper was prepared.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
